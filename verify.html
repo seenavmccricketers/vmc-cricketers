@@ -327,6 +327,23 @@ window.downloadPDF = async () => {
     pdf.text(`Role: ${p.role || "-"}`, 10, y);
     y += 9;
 
+    // Highlighted Jersey Size
+pdf.setFillColor(204, 229, 255);
+pdf.roundedRect(10,y-6,75,13,2,2,"F");
+pdf.setFont("helvetica","bold");
+pdf.setFontSize(11);
+pdf.setTextColor(0,0,0);
+pdf.text(`Jersey: ${p.jerseySize || "-"}`,14,y+3);
+y += 17;
+
+// Highlighted PIN Code
+pdf.setFillColor(204, 255, 204);
+pdf.roundedRect(10,y-6,75,13,2,2,"F");
+pdf.text(`PIN Code: ${p.pinCode || "-"}`,14,y+3);
+y += 20;
+
+
+
     // Highlighted UTR
     pdf.setFillColor(255, 230, 100);
     pdf.roundedRect(10, y - 6, 110, 17, 2, 2, "F");
@@ -387,7 +404,9 @@ window.downloadExcel = () => {
       "Player Name": p.name || "",
       "Mobile Number": p.mobile || "",
       "UTR Number": String(p.utr || ""),
-      "Role": p.role || ""
+      "Role": p.role || "",
+       "Jersey Size": p.jerseySize || "",
+  "PIN Code": String(p.pinCode || "")
     };
 
   });
@@ -401,12 +420,21 @@ window.downloadExcel = () => {
   const worksheet = XLSX.utils.json_to_sheet(excelData);
 
   // Set column widths
+  // worksheet["!cols"] = [
+  //   { wch: 25 },
+  //   { wch: 18 },
+  //   { wch: 25 },
+  //   { wch: 18 }
+  // ];
+
   worksheet["!cols"] = [
-    { wch: 25 },
-    { wch: 18 },
-    { wch: 25 },
-    { wch: 18 }
-  ];
+  {wch:25},
+  {wch:18},
+  {wch:25},
+  {wch:18},
+  {wch:18},
+  {wch:15}
+];
 
   // Create workbook
   const workbook = XLSX.utils.book_new();

@@ -643,9 +643,13 @@ async function loadPlayersPage() {
 
   try {
 
+    // const constraints = [
+    //   orderBy(documentId())
+    // ];
+
     const constraints = [
-      orderBy(documentId())
-    ];
+  orderBy("createdAt", "asc")
+];
 
     const cursor = pageCursors[pageIndex];
 
@@ -802,10 +806,15 @@ window.downloadAllPlayersPDF = async function() {
 
     // Fetch ALL players for PDF
     const pdfSnap = await getDocs(
+      // query(
+      //   collection(db, "players"),
+      //   orderBy(documentId())
+      // )
+
       query(
-        collection(db, "players"),
-        orderBy(documentId())
-      )
+  collection(db, "players"),
+  orderBy("createdAt", "asc")
+)
     );
 
     const allPlayers = pdfSnap.docs.map(d => d.data());
