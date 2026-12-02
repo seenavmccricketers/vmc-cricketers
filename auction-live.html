@@ -271,21 +271,22 @@ const historyDiv = document.getElementById("soldHistory");
 const teamsDiv = document.getElementById("teams");
 const sound = document.getElementById("soldSound");
 
+
 let shown = new Set();
 let soldPlayers = [];
 const PLAYER_LIMIT = 11;
 
 const TEAMS = [
-  {name:"VMC 1 ",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394652/WhatsApp_Image_2026-11-11_at_8.15.26_AM_urelvt.jpg"},
-  {name:"VMC 2",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394652/WhatsApp_Image_2026-11-11_at_7.03.01_AM_u48xbr.jpg"},
-  {name:"VMC 3",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1770640193/Shadow_Strikers_xlky53.jpg"},
-  {name:"VMC 4",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394653/WhatsApp_Image_2026-11-11_at_2.25.18_PM_vbuirt.jpg"},
-  {name:"VMC 5",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394652/WhatsApp_Image_2026-11-10_at_11.33.54_PM_ileuhw.jpg"},
-  {name:"VMC 6",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394653/WhatsApp_Image_2026-11-11_at_2.27.18_PM_k32dmh.jpg"},
-  {name:"VMC 7",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394653/WhatsApp_Image_2026-11-11_at_2.27.18_PM_k32dmh.jpg"},
-  {name:"VMC 8",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394653/WhatsApp_Image_2026-11-11_at_2.27.18_PM_k32dmh.jpg"},
-  {name:"VMC 9",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394653/WhatsApp_Image_2026-11-11_at_2.27.18_PM_k32dmh.jpg"},
-  {name:"VMC 10",logo:"https://res.cloudinary.com/dwvem4ixh/image/upload/v1794394653/WhatsApp_Image_2026-11-11_at_2.27.18_PM_k32dmh.jpg"}
+  {name:"Fiza Tuskers ",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1795865312/fiza.jpg"},
+  {name:"Jupiter",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1795865309/Jupiter.jpg"},
+  {name:"Emerging",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1795865306/emerging1.jpg"},
+  {name:"Muuscle Sense",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1795865306/muuscle.jpg"},
+  {name:"Muskan XI",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1795612507/Muskan.jpg"},
+  {name:"SR Kings",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1796215796/SR_Kings.jpg"},
+  {name:"Royal Challangers",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1796215796/RC.jpg"},
+  {name:"Ryan Cricketers",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1796215796/Ryan.jpg"},
+  {name:"MSK",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1796215925/Msk.jpg"},
+  {name:"Mahima XI",logo:"https://res.cloudinary.com/fi6fur5n/image/upload/v1796218572/Mahima_Team_logo.jpg"}
 ];
 
 onSnapshot(collection(db,"players"), snap => {
